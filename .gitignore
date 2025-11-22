@@ -2,3 +2,4 @@ data/
 kaggle/
 cached_data/
 *.npy
+npz/
