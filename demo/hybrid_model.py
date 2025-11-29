@@ -1,3 +1,6 @@
+import torch
+import torch.nn as nn
+
 class HybridCNN1D(nn.Module):
     def __init__(self, input_len: int, num_classes: int):
         super().__init__()

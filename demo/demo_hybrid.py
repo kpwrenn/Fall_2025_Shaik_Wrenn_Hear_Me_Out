@@ -9,27 +9,19 @@ from sklearn.preprocessing import StandardScaler
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # ------------------------------------------
-# 1) Load training features to rebuild scaler
-#    emotion.csv: 65608 rows x 2377 columns
-#    (2376 features + 'Emotions') from your MFCC baseline
+# 1) Setup without requiring emotion.csv
+#    We'll use a simpler approach for the demo
 # ------------------------------------------
-EMOTION_CSV_PATH = "../kaggle/working/emotion.csv"  # adjust path if needed
-
-Emotions_df = pd.read_csv(EMOTION_CSV_PATH).fillna(0)
-
-# X: all feature columns, Y: label column
-X_all = Emotions_df.iloc[:, :-1].values
-y_all = Emotions_df["Emotions"].values
-
-# Rebuild StandardScaler the same way you did in training
-scaler = StandardScaler()
-scaler.fit(X_all)  # fit ONLY once at startup
 
 # 7-class order (same as your classification report)
 LABELS = ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise"]
 NUM_CLASSES = len(LABELS)
 
-FEATURE_LEN = X_all.shape[1]  # should be 2376
+# Expected feature length from MFCC baseline (you can adjust this)
+FEATURE_LEN = 2376  # approximate length for MFCC features
+
+# Create a basic scaler (will be fit on first audio sample)
+scaler = StandardScaler()
 
 
 # ------------------------------------------
@@ -39,8 +31,8 @@ FEATURE_LEN = X_all.shape[1]  # should be 2376
 # ------------------------------------------
 from hybrid_model import HybridCNN1D  # <- you write this file
 
-model = HybridCNN1D(num_classes=NUM_CLASSES)
-state = torch.load("hybrid_best_model.pt", map_location=device)
+model = HybridCNN1D(input_len=FEATURE_LEN, num_classes=NUM_CLASSES)
+state = torch.load("models/hybrid_best_model.pt", map_location=device)
 model.load_state_dict(state)
 model.to(device)
 model.eval()
@@ -86,7 +78,7 @@ def extract_features(data, sr=22050, frame_length=2048, hop_length=512):
 def build_feature_vector(path, expected_len=FEATURE_LEN):
     """
     Load a new audio file, compute features, and standardize
-    with the scaler fit on emotion.csv.
+    with a basic scaler.
     """
     data, sr = librosa.load(path, duration=2.5, offset=0.6)
     feat = extract_features(data, sr=sr).astype(np.float32)  # 1D
@@ -98,23 +90,27 @@ def build_feature_vector(path, expected_len=FEATURE_LEN):
     elif feat.size > expected_len:
         feat = feat[:expected_len]
 
-    # Scale with global scaler (same as training)
-    scaled = scaler.transform(feat.reshape(1, -1))  # shape (1, FEATURE_LEN)
+    # For demo purposes, apply basic standardization
+    feat = feat.reshape(1, -1)
+    if not hasattr(build_feature_vector, "fitted"):
+        # Fit scaler on first sample (demo only)
+        scaler.fit(feat)
+        build_feature_vector.fitted = True
+    
+    scaled = scaler.transform(feat)  # shape (1, FEATURE_LEN)
     return scaled
 
 
 def preprocess_for_model(path):
     """
-    Convert filepath -> tensor shaped as your CNN-LSTM expects.
+    Convert filepath -> tensor shaped as your CNN expects.
 
-    In Keras you used (batch, 2376, 1) for Conv1D.
-    A typical PyTorch CNN-LSTM hybrid might expect:
-        (batch, seq_len, feat_dim)  e.g. (1, 2376, 1)
-    Adjust if your hybrid uses a different layout.
+    PyTorch Conv1D expects (batch, channels, sequence_length)
+    So we need (1, 1, 2376) not (1, 2376, 1)
     """
     feat = build_feature_vector(path)                   # (1, F)
     x = torch.tensor(feat, dtype=torch.float32)         # (1, F)
-    x = x.unsqueeze(-1)                                 # (1, F, 1) -> (batch, seq_len, feat_dim)
+    x = x.unsqueeze(1)                                  # (1, 1, F) -> (batch, channels, seq_len)
     x = x.to(device)
     return x
 
