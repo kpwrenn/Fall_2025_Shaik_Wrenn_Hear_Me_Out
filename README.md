@@ -2,175 +2,209 @@
 
 ## Project Overview
 
-This project trains deep learning models to detect emotions (Happy, Sad, Angry, Neutral) from voice clips using the RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song) dataset. We compare feature extraction methods (MFCCs vs Mel-spectrograms) and test model robustness to audio noise.
+This project implements deep learning models for emotion recognition from speech audio using multiple datasets (RAVDESS, CREMA-D, TESS, SAVEE). We compare different architectures (CNN, CNN-LSTM hybrid) and feature extraction methods (MFCCs vs Mel-spectrograms) to classify 7 emotions: angry, disgust, fear, happy, neutral, sad, and surprise.
 
-## Dataset Structure
+## 🚀 Quick Start for Graders
 
-The RAVDESS dataset is organized in the following folder structure:
+### Step 1: Clone and Setup on SCC
 
+1. **Connect to SCC and request interactive session:**
+   ```bash
+   ssh username@scc1.bu.edu
+   qrsh -P ds340 -l h_rt=10:00:00 -pe omp 10 -l gpus=1 -l gpu_c=8.0
+   ```
+
+2. **Clone the repository:**
+   ```bash
+   cd /projectnb/ds340/projects/
+   git clone https://github.com/kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git
+   cd Fall_2025_Shaik_Wrenn_Hear_Me_Out
+   ```
+
+3. **Run the automated setup script:**
+   ```bash
+   ./scripts/complete_setup.sh
+   ```
+
+### Step 2: Download Required Data
+
+Download data files from Google Drive and place them as instructed by the setup script:
+🔗 **Google Drive Link:** https://drive.google.com/drive/folders/1b9x3QB2yezBIpcjyOkNyT80fcL-2h_XP?usp=share_link
+
+**Required file placement:**
 ```
-data/
-├── Audio_Song_Actors_01-24_Actors_1_to_17/
-│   ├── Actor_01/
-│   ├── Actor_02/
-│   ├── ...
-│   └── Actor_17/
-├── Audio_Song_Actors_01-24_Actors_19_to_24/
-│   ├── Actor_19/
-│   ├── Actor_20/
-│   ├── ...
-│   └── Actor_24/
-├── Audio_Speech_Actors_01-24_Actors_1_to_17/
-│   └── [Similar structure]
-├── Audio_Speech_Actors_01-24_Cut_Actors_19_to_24/
-│   └── [Similar structure]
-└── Video_* folders
-    └── [Video data, not used for audio-only models]
-```
-
-### Filename Encoding
-
-RAVDESS filenames encode metadata in this format:
-```
-Modality-Vocal Channel-Emotion-Intensity-Statement-Repetition-Actor.wav
-
-Example: 02-01-04-01-01-01-01.wav
-- 02 = Song
-- 01 = Female (01=female, 02=male)
-- 04 = Angry emotion
-- 01 = Normal intensity
-- 01 = Statement 1
-- 01 = First repetition
-- 01 = Actor 01
+kaggle/input/
+├── cremad/AudioWAV.zip
+├── ravdess-emotional-speech-audio/audio_speech_actors_01-24.zip
+├── surrey-audiovisual-expressed-emotion-savee/ALL.zip
+└── toronto-emotional-speech-set-tess/tess-toronto-emotional-speech-set-data/TESS Toronto emotional speech set data.zip
 ```
 
-**Emotion Mapping:**
-- 01 = Neutral
-- 02 = Happy
-- 03 = Sad
-- 04 = Angry
+### Step 3: Launch VS Code Server on SCC
 
-## Features Extracted
+Use the SCC OnDemand interface with these specifications:
+- **Working Directory:** `/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out`
+- **Number of hours:** 10
+- **Number of cores:** 10
+- **Number of gpus:** 1
+- **GPU compute capability:** 8.0
+- **Project:** ds340
 
-### MFCCs (Mel-Frequency Cepstral Coefficients)
-- 13 coefficients extracted per audio file
-- Captures perceptual loudness characteristics
-- Averaged across time axis for fixed-size input
-- Good for speech analysis
+### Step 4: Install Dependencies
 
-### Mel-Spectrograms
-- 128 mel-frequency bins
-- Time-frequency representation
-- Averaged across time axis
-- Captures spectral content
-
-## Installation
-
-### Prerequisites
-- Python 3.8 or higher
-- pip or conda package manager
-
-### Setup
-
-1. **Install Dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-   
-   Or with conda:
-   ```bash
-   conda create -n hear_me_out python=3.10
-   conda activate hear_me_out
-   pip install -r requirements.txt
-   ```
-
-2. **Verify Installation**
-   ```bash
-   python -c "import librosa; import tensorflow; print('All dependencies installed!')"
-   ```
-
-## Running the Pipeline
-
-### Quick Start - Jupyter Notebooks
-
-1. **Data Exploration**
-   ```bash
-   jupyter notebook ravdess_starter.ipynb
-   ```
-   This notebook demonstrates:
-   - Loading audio files
-   - Visualizing waveforms and spectrograms
-   - Extracting MFCC features
-
-2. **Full ML Pipeline**
-   ```bash
-   jupyter notebook emotion_recognition_full_pipeline.ipynb
-   ```
-   This notebook includes:
-   - Feature extraction (MFCC & Mel-spectrogram)
-   - Model training (Baseline CNN & CNN-LSTM)
-   - Model evaluation and comparison
-
-### Production Training Script
-
-Run the complete pipeline from command line:
 ```bash
-python train_emotion_recognition.py
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-This will:
-- Load all audio files from the data directories
-- Extract features from all samples
-- Train both model architectures
-- Generate evaluation metrics and plots
-- Save trained models to disk
+### Step 5: Run Notebooks in Order
 
-### Configuration
+Execute the following notebooks in **EXACT ORDER**:
 
-Edit `train_emotion_recognition.py` to modify:
-- `sample_rate`: Audio sampling rate (default: 22050 Hz)
-- `n_mels`: Number of mel-frequency bins (default: 128)
-- `n_mfcc`: Number of MFCC coefficients (default: 13)
-- `batch_size`: Training batch size (default: 32)
-- `epochs`: Number of training epochs (default: 50)
+1. **`eda.ipynb`** - Exploratory Data Analysis
+2. **`processing.ipynb`** - Data preprocessing and feature extraction  
+3. **`cnn_2d_mel_baseline.ipynb`** - 2D CNN with mel-spectrograms
+4. **`cnn_mfcc_baseline.ipynb`** - 1D CNN with MFCC features
+5. **`mel_mfcc_comparison.ipynb`** - Feature comparison analysis
+6. **`cnn_lstm_hybrid.ipynb`** - CNN-LSTM hybrid model
+7. **`interpretability.ipynb`** - Model interpretability analysis
+8. **`held_out_experiment.ipynb`** - Final evaluation on held-out test set
 
-## Model Architectures
+### Step 6: Test the Demo
 
-### Baseline CNN
-- 3 Conv1D layers (32 → 64 → 128 filters)
-- BatchNormalization after each convolution
-- MaxPooling for dimensionality reduction
-- Dropout for regularization
-- Dense layers with ReLU activation
+After running all notebooks, test the interactive demo:
+```bash
+./scripts/test_demo.sh
+```
+Or manually:
+```bash
+source .venv/bin/activate
+python demo/demo_hybrid.py
+```
+Open the provided URL to test emotion recognition with audio input.
+
+## 🛠️ Important Path Configurations
+
+If you clone the project to a different location than `/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out`, update these paths in the notebooks:
+
+**In `eda.ipynb`:**
+```python
+root = "/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out/kaggle/input"
+```
+
+**In `processing.ipynb`:**
+```python
+root = "/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out/kaggle/input"
+```
+
+**In `cnn_2d_mel_baseline.ipynb`:**
+```python
+root = "/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out/kaggle/input"
+```
+
+## 📊 Project Structure
+
+```
+Fall_2025_Shaik_Wrenn_Hear_Me_Out/
+├── notebooks/          # Jupyter notebooks (run in order)
+│   ├── eda.ipynb
+│   ├── processing.ipynb
+│   ├── cnn_2d_mel_baseline.ipynb
+│   ├── cnn_mfcc_baseline.ipynb
+│   ├── mel_mfcc_comparison.ipynb
+│   ├── cnn_lstm_hybrid.ipynb
+│   ├── interpretability.ipynb
+│   └── held_out_experiment.ipynb
+├── scripts/            # Setup and utility scripts
+│   ├── complete_setup.sh
+│   ├── setup_project.sh
+│   ├── run_notebooks_guide.sh
+│   └── test_demo.sh
+├── demo/               # Interactive demo application
+│   ├── demo_hybrid.py
+│   └── hybrid_model.py
+├── models/             # Trained model checkpoints (auto-generated)
+├── npz/               # Cached feature arrays (auto-generated)
+├── kaggle/            # Data directory structure
+│   ├── input/         # Raw datasets (download required)
+│   └── working/       # Processed data cache
+└── requirements.txt   # Python dependencies
+```
+
+## 🎯 Model Architectures
+
+### 1D CNN (MFCC Features)
+- **Input:** 1D MFCC feature vectors
+- **Architecture:** Conv1D → BatchNorm → MaxPool → Dropout → Dense
+- **Use Case:** Efficient processing of spectral coefficients
+
+### 2D CNN (Mel-Spectrograms) 
+- **Input:** 2D mel-spectrogram images
+- **Architecture:** Conv2D → BatchNorm → MaxPool → SpecAugment → Dense
+- **Use Case:** Spatial-temporal pattern recognition
 
 ### CNN-LSTM Hybrid
-- 2 Conv1D layers for spatial feature extraction
-- 2 LSTM layers (128 → 64 units) for temporal modeling
-- Dropout for regularization
-- Dense layers with softmax for classification
+- **Input:** 1D MFCC sequences 
+- **Architecture:** Conv1D → LSTM → Dense
+- **Use Case:** Capturing both local patterns and temporal dependencies
 
-## Tips
+## 🔧 Troubleshooting
 
-- Use `librosa.get_samplerate()` to check audio properties
-- The RAVDESS dataset is consistent, so all files are approximately 3-4 seconds
-- Consider downsampling to 22050 Hz for faster processing
-- Use `numpy` for efficient feature extraction across all files
-- For faster testing, comment out Actor_19-24 folders in `train_emotion_recognition.py`
-- Monitor GPU usage with `nvidia-smi` on NVIDIA systems
-- TensorFlow may require CUDA 11.8+ for GPU acceleration
+**Common Issues:**
+1. **Memory errors:** Reduce batch size in notebook configurations
+2. **GPU not detected:** Verify CUDA installation and GPU allocation on SCC
+3. **Path errors:** Update root paths in notebooks if project location differs
+4. **Package conflicts:** Use the provided virtual environment
 
-## Project Timeline
+**Contact for Support:**
+- **Email:** kpwrenn@bu.edu  
+- **Phone:** 781-783-3258
 
-- **Nov 1**: Data preprocessing and exploration (Current Phase)
-- **Nov 15**: Baseline CNN model development
-- **Nov 21-25**: Feature comparison and optimization
-- **Dec 8**: Final submission
+## 📚 Datasets Used
 
-## Team
+- **RAVDESS:** Ryerson Audio-Visual Database (English, acted emotions)
+- **CREMA-D:** Crowdsourced Emotional Multimodal Actors Dataset  
+- **TESS:** Toronto Emotional Speech Set
+- **SAVEE:** Surrey Audio-Visual Expressed Emotion Database
 
-- Shaik
-- Kevin Wrenn
+## 🎤 Interactive Demo
 
-## References
+The final demo (`demo/demo_hybrid.py`) provides a web interface for real-time emotion recognition:
+- Upload audio files or record directly via microphone
+- Get predictions for 7 emotion categories with confidence scores
+- Uses the best-performing CNN-LSTM hybrid model
 
-RAVDESS Dataset: https://zenodo.org/record/1188976
+## 🛠️ Utility Scripts
+
+The project includes several bash scripts in the `scripts/` directory to streamline the setup and execution process:
+
+### Setup Scripts
+- **`complete_setup.sh`** - Complete project setup (run this first)
+- **`setup_project.sh`** - Creates directory structure only
+- **`run_notebooks_guide.sh`** - Displays notebook execution order
+- **`test_demo.sh`** - Tests the interactive demo
+
+### Usage
+```bash
+# Complete setup (recommended)
+./scripts/complete_setup.sh
+
+# Check notebook order anytime
+./scripts/run_notebooks_guide.sh  
+
+# Test demo after training models
+./scripts/test_demo.sh
+```
+
+## 👥 Team
+
+- **Parin Shaik** (pshaik@bu.edu)
+- **Kevin Wrenn** (kpwrenn@bu.edu)
+
+## 📝 References
+
+- RAVDESS Dataset: https://zenodo.org/record/1188976
+- CREMA-D: https://github.com/CheyneyComputerScience/CREMA-D
+- TESS: https://tspace.library.utoronto.ca/handle/1807/24487
+- SAVEE: http://kahlan.eps.surrey.ac.uk/savee/
