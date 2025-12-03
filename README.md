@@ -47,7 +47,7 @@ Use the SCC OnDemand interface with these specifications:
 - **Number of hours:** 10
 - **Number of cores:** 10
 - **Number of gpus:** 1
-- **GPU compute capability:** 8.0
+- **GPU compute capability:** 8.9 (to rid of Accelerator errors)
 - **Project:** ds340
 
 ### Step 4: Install Dependencies
