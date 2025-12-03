@@ -8,13 +8,8 @@ This project implements deep learning models for emotion recognition from speech
 
 ### Step 1: Clone and Setup on SCC
 
-1. **Connect to SCC and request interactive session:**
-   ```bash
-   ssh username@scc1.bu.edu
-   qrsh -P ds340 -l h_rt=10:00:00 -pe omp 10 -l gpus=1 -l gpu_c=8.0
-   ```
 
-2. **Clone the repository:**
+1. **Clone the repository in one of the scc login nodes:**
    ```bash
    cd /projectnb/ds340/projects/
    git clone https://github.com/kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git
@@ -43,11 +38,11 @@ kaggle/input/
 ### Step 3: Launch VS Code Server on SCC
 
 Use the SCC OnDemand interface with these specifications:
-- **Working Directory:** `/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out`
+- **Working Directory:** `/projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out`
 - **Number of hours:** 10
 - **Number of cores:** 10
 - **Number of gpus:** 1
-- **GPU compute capability:** 8.0
+- **GPU compute capability:** 8.9 (to rid of Accelerator errors)
 - **Project:** ds340
 
 ### Step 4: Install Dependencies
@@ -66,8 +61,8 @@ Execute the following notebooks in **EXACT ORDER**:
 2. **`processing.ipynb`** - Data preprocessing and feature extraction  
 3. **`cnn_2d_mel_baseline.ipynb`** - 2D CNN with mel-spectrograms
 4. **`cnn_mfcc_baseline.ipynb`** - 1D CNN with MFCC features
-5. **`mel_mfcc_comparison.ipynb`** - Feature comparison analysis
-6. **`cnn_lstm_hybrid.ipynb`** - CNN-LSTM hybrid model
+5. **`cnn_lstm_hybrid.ipynb`** - CNN-LSTM hybrid model
+6. **`mel_mfcc_cnn_lstm_comparison.ipynb`** - Feature comparison analysis
 7. **`interpretability.ipynb`** - Model interpretability analysis
 8. **`held_out_experiment.ipynb`** - Final evaluation on held-out test set
 
@@ -86,21 +81,21 @@ Open the provided URL to test emotion recognition with audio input.
 
 ## 🛠️ Important Path Configurations
 
-If you clone the project to a different location than `/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out`, update these paths in the notebooks:
+If you clone the project to a different location than `/projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out`, update these paths in the notebooks:
 
 **In `eda.ipynb`:**
 ```python
-root = "/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out/kaggle/input"
+root = "/projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out/kaggle/input"
 ```
 
 **In `processing.ipynb`:**
 ```python
-root = "/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out/kaggle/input"
+root = "/projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out/kaggle/input"
 ```
 
 **In `cnn_2d_mel_baseline.ipynb`:**
 ```python
-root = "/projectnb/ds340/projects/Fall_2025_Wrenn_Hear_Me_Out/kaggle/input"
+root = "/projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out/kaggle/input"
 ```
 
 ## 📊 Project Structure
@@ -152,10 +147,11 @@ Fall_2025_Shaik_Wrenn_Hear_Me_Out/
 ## 🔧 Troubleshooting
 
 **Common Issues:**
-1. **Memory errors:** Reduce batch size in notebook configurations
+1. **Memory errors:** Re-create your interactive session or reduce batch size in notebook configurations
 2. **GPU not detected:** Verify CUDA installation and GPU allocation on SCC
 3. **Path errors:** Update root paths in notebooks if project location differs
 4. **Package conflicts:** Use the provided virtual environment
+5. **Accelerator errors:** Re-create your interactive session.
 
 **Contact for Support:**
 - **Email:** kpwrenn@bu.edu  
