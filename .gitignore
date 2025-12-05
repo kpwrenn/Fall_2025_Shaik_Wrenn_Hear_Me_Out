@@ -1,6 +1,7 @@
-data/
 kaggle/
-cached_data/
 *.npy
 npz/
 .DS_Store
+.venv/
+venv/
+env/

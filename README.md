@@ -8,16 +8,11 @@ This project implements deep learning models for emotion recognition from speech
 
 ### Step 1: Clone and Setup on SCC
 
-<<<<<<< Updated upstream
-
-1. **Clone the repository in one of the scc login nodes:**
-=======
 1. **Go to /projectnb/ds340/projects/ and open in terminal to select the scc1 login node**
 
 2. **Clone the repository in one of the scc login nodes:**
->>>>>>> Stashed changes
    ```bash
-   git clone git@github.com:kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git
+   git clone git@github.com:kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git #Remember to set up your ssh key
    cd Fall_2025_Shaik_Wrenn_Hear_Me_Out
    ```
 
@@ -28,7 +23,7 @@ This project implements deep learning models for emotion recognition from speech
 
 ### Step 2: Download Required Data
 
-Download data files from Google Drive and place them as instructed by the setup script:
+Download data files (in data directory) from Google Drive and place them as instructed by the setup script:
 🔗 **Google Drive Link:** https://drive.google.com/drive/folders/1b9x3QB2yezBIpcjyOkNyT80fcL-2h_XP?usp=sharing
 
 **Required file placement:**
@@ -43,6 +38,7 @@ kaggle/input/
 ### Step 3: Launch VS Code Server on SCC
 
 Use the SCC OnDemand interface with these specifications:
+- **CodeServer Version:** 4.105.1
 - **Working Directory:** `/projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out`
 - **Number of hours:** 10
 - **Number of cores:** 10
@@ -50,11 +46,18 @@ Use the SCC OnDemand interface with these specifications:
 - **GPU compute capability:** 8.9 (to rid of Accelerator errors)
 - **Project:** ds340
 
-### Step 4: Install Dependencies
+### Step 4: Install Dependencies (in VScode server)
+
+**Note:** The setup script in Step 1 already created the virtual environment for you!
 
 ```bash
-python -m venv .venv #or, python3 -m venv .venv
+# Activate the existing virtual environment
 source .venv/bin/activate
+
+# If the above doesn't work, try:
+# .venv/bin/activate
+
+# Install dependencies (if not already done by setup script)
 pip install -r requirements.txt
 ```
 
@@ -62,8 +65,8 @@ pip install -r requirements.txt
 
 Execute the following notebooks in **EXACT ORDER** (see below if encountering errrors):
 
-1. **`eda.ipynb`** - Exploratory Data Analysis
-2. **`processing.ipynb`** - Data preprocessing and feature extraction  
+1. **`processing.ipynb`** - Data preprocessing and feature extraction  
+2. **`eda.ipynb`** - Exploratory Data Analysis
 3. **`cnn_2d_mel_baseline.ipynb`** - 2D CNN with mel-spectrograms
 4. **`cnn_mfcc_baseline.ipynb`** - 1D CNN with MFCC features
 5. **`cnn_lstm_hybrid.ipynb`** - CNN-LSTM hybrid model
@@ -79,7 +82,10 @@ scripts/test_demo.sh
 ```
 Or manually:
 ```bash
+# Activate virtual environment first
 source .venv/bin/activate
+# (or: .venv/bin/activate if source doesn't work)
+
 python demo/demo_hybrid.py
 ```
 Open the provided URL to test emotion recognition with audio input.
