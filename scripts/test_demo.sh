@@ -9,7 +9,7 @@ echo "=========================================="
 
 # Check if virtual environment exists
 if [ ! -d ".venv" ]; then
-    echo "❌ Virtual environment not found. Run ./complete_setup.sh first"
+    echo "❌ Virtual environment not found. Run scripts/complete_setup.sh first"
     exit 1
 fi
 

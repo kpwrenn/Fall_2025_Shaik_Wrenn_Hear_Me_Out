@@ -8,23 +8,28 @@ This project implements deep learning models for emotion recognition from speech
 
 ### Step 1: Clone and Setup on SCC
 
+<<<<<<< Updated upstream
 
 1. **Clone the repository in one of the scc login nodes:**
+=======
+1. **Go to /projectnb/ds340/projects/ and open in terminal to select the scc1 login node**
+
+2. **Clone the repository in one of the scc login nodes:**
+>>>>>>> Stashed changes
    ```bash
-   cd /projectnb/ds340/projects/
-   git clone https://github.com/kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git
+   git clone git@github.com:kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git
    cd Fall_2025_Shaik_Wrenn_Hear_Me_Out
    ```
 
 3. **Run the automated setup script:**
    ```bash
-   ./scripts/complete_setup.sh
+   scripts/complete_setup.sh
    ```
 
 ### Step 2: Download Required Data
 
 Download data files from Google Drive and place them as instructed by the setup script:
-🔗 **Google Drive Link:** https://drive.google.com/drive/folders/1b9x3QB2yezBIpcjyOkNyT80fcL-2h_XP?usp=share_link
+🔗 **Google Drive Link:** https://drive.google.com/drive/folders/1b9x3QB2yezBIpcjyOkNyT80fcL-2h_XP?usp=sharing
 
 **Required file placement:**
 ```
@@ -48,14 +53,14 @@ Use the SCC OnDemand interface with these specifications:
 ### Step 4: Install Dependencies
 
 ```bash
-python -m venv .venv
+python -m venv .venv #or, python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ### Step 5: Run Notebooks in Order
 
-Execute the following notebooks in **EXACT ORDER**:
+Execute the following notebooks in **EXACT ORDER** (see below if encountering errrors):
 
 1. **`eda.ipynb`** - Exploratory Data Analysis
 2. **`processing.ipynb`** - Data preprocessing and feature extraction  
@@ -70,7 +75,7 @@ Execute the following notebooks in **EXACT ORDER**:
 
 After running all notebooks, test the interactive demo:
 ```bash
-./scripts/test_demo.sh
+scripts/test_demo.sh
 ```
 Or manually:
 ```bash
@@ -107,7 +112,7 @@ Fall_2025_Shaik_Wrenn_Hear_Me_Out/
 │   ├── processing.ipynb
 │   ├── cnn_2d_mel_baseline.ipynb
 │   ├── cnn_mfcc_baseline.ipynb
-│   ├── mel_mfcc_comparison.ipynb
+│   ├── mel_mfcc_cnn_lstm_comparison.ipynb
 │   ├── cnn_lstm_hybrid.ipynb
 │   ├── interpretability.ipynb
 │   └── held_out_experiment.ipynb
@@ -184,13 +189,13 @@ The project includes several bash scripts in the `scripts/` directory to streaml
 ### Usage
 ```bash
 # Complete setup (recommended)
-./scripts/complete_setup.sh
+scripts/complete_setup.sh
 
 # Check notebook order anytime
-./scripts/run_notebooks_guide.sh  
+scripts/run_notebooks_guide.sh  
 
 # Test demo after training models
-./scripts/test_demo.sh
+scripts/test_demo.sh
 ```
 
 ## 👥 Team

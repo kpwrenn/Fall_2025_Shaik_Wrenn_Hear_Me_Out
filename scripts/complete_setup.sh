@@ -8,22 +8,21 @@ echo "🎤 Hear Me Out - Complete SCC Setup"
 echo "=========================================="
 
 # Check if we're in the right directory (should be run from project root)
-if [[ ! -f "../README.md" ]] || [[ ! -d "../notebooks" ]]; then
+if [[ ! -f "README.md" ]] || [[ ! -d "notebooks" ]]; then
     echo "❌ Error: Please run this script from the project root directory"
-    echo "   Usage: ./scripts/complete_setup.sh"
+    echo "   Usage: scripts/complete_setup.sh"
     echo "   Expected: /projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out"
     exit 1
 fi
 
-# Change to project root directory
-cd ..
+# We're already in the project root directory
+echo "📁 Running from project root: $(pwd)"
 
-echo "📁 Current directory: $(pwd)"
 echo ""
 
 # Create directory structure
 echo "🏗️  Creating project directory structure..."
-./scripts/setup_project.sh
+scripts/setup_project.sh
 
 echo ""
 echo "🐍 Setting up Python environment..."
@@ -47,7 +46,7 @@ echo "✅ Environment setup complete!"
 echo ""
 
 # Display notebook execution guide
-./scripts/run_notebooks_guide.sh
+scripts/run_notebooks_guide.sh
 
 echo ""
 echo "=========================================="
