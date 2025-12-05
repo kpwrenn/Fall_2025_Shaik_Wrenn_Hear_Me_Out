@@ -8,27 +8,22 @@ This project implements deep learning models for emotion recognition from speech
 
 ### Step 1: Clone and Setup on SCC
 
-<<<<<<< Updated upstream
-
-1. **Clone the repository in one of the scc login nodes:**
-=======
 1. **Go to /projectnb/ds340/projects/ and open in terminal to select the scc1 login node**
 
-2. **Clone the repository in one of the scc login nodes:**
->>>>>>> Stashed changes
+2. **If the repository already exists, remove it first:**
    ```bash
-   git clone git@github.com:kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git
-   cd Fall_2025_Shaik_Wrenn_Hear_Me_Out
+   rm -rf Fall_2025_Shaik_Wrenn_Hear_Me_Out
    ```
 
-3. **Run the automated setup script:**
+3. **Clone the repository in one of the scc login nodes:**
    ```bash
-   scripts/complete_setup.sh
+   git clone git@github.com:kpwrennbu/Fall_2025_Shaik_Wrenn_Hear_Me_Out.git #Remember to set up your ssh key
+   cd Fall_2025_Shaik_Wrenn_Hear_Me_Out
    ```
 
 ### Step 2: Download Required Data
 
-Download data files from Google Drive and place them as instructed by the setup script:
+Download data files (in data directory) from Google Drive and place them as instructed by the setup script:
 🔗 **Google Drive Link:** https://drive.google.com/drive/folders/1b9x3QB2yezBIpcjyOkNyT80fcL-2h_XP?usp=sharing
 
 **Required file placement:**
@@ -43,27 +38,34 @@ kaggle/input/
 ### Step 3: Launch VS Code Server on SCC
 
 Use the SCC OnDemand interface with these specifications:
+- **CodeServer Version:** 4.105.1
 - **Working Directory:** `/projectnb/ds340/projects/Fall_2025_Shaik_Wrenn_Hear_Me_Out`
 - **Number of hours:** 10
 - **Number of cores:** 10
 - **Number of gpus:** 1
-- **GPU compute capability:** 8.9 (to rid of Accelerator errors)
+- **GPU compute capability:** 8.0
 - **Project:** ds340
 
-### Step 4: Install Dependencies
+### Step 4: Setup Virtual Environment (VS Code Auto-Setup)
 
-```bash
-python -m venv .venv #or, python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+When you open the first notebook in VS Code:
+
+1. **Open any notebook** (e.g., `processing.ipynb`)
+
+2. **VS Code will prompt you to create a virtual environment**:
+   - Click "Create environment" when prompted
+   - Select **Python 3.11.5** (or latest available)
+   - Select **requirements.txt** for dependencies
+   - VS Code will automatically create `.venv` and install all packages
+
+This automatic setup ensures you have the correct Python version and all dependencies installed before running any code.
 
 ### Step 5: Run Notebooks in Order
 
 Execute the following notebooks in **EXACT ORDER** (see below if encountering errrors):
 
-1. **`eda.ipynb`** - Exploratory Data Analysis
-2. **`processing.ipynb`** - Data preprocessing and feature extraction  
+1. **`processing.ipynb`** - Data preprocessing and feature extraction  
+2. **`eda.ipynb`** - Exploratory Data Analysis
 3. **`cnn_2d_mel_baseline.ipynb`** - 2D CNN with mel-spectrograms
 4. **`cnn_mfcc_baseline.ipynb`** - 1D CNN with MFCC features
 5. **`cnn_lstm_hybrid.ipynb`** - CNN-LSTM hybrid model
@@ -79,7 +81,10 @@ scripts/test_demo.sh
 ```
 Or manually:
 ```bash
+# Activate virtual environment first
 source .venv/bin/activate
+# (or: .venv/bin/activate if source doesn't work)
+
 python demo/demo_hybrid.py
 ```
 Open the provided URL to test emotion recognition with audio input.
@@ -152,11 +157,12 @@ Fall_2025_Shaik_Wrenn_Hear_Me_Out/
 ## 🔧 Troubleshooting
 
 **Common Issues:**
-1. **Memory errors:** Re-create your interactive session or reduce batch size in notebook configurations
-2. **GPU not detected:** Verify CUDA installation and GPU allocation on SCC
-3. **Path errors:** Update root paths in notebooks if project location differs
-4. **Package conflicts:** Use the provided virtual environment
-5. **Accelerator errors:** Re-create your interactive session.
+1. **CUDA kernel errors:** Your Python version is too old (3.6/3.7). Make sure venv uses an up to date python version.
+2. **Memory errors:** Re-create your interactive session or reduce batch size in notebook configurations
+3. **GPU not detected:** Verify CUDA installation and GPU allocation on SCC
+4. **Path errors:** Update root paths in notebooks if project location differs
+5. **Package conflicts:** Use the provided virtual environment
+6. **Accelerator errors:** Re-create your interactive session with GPU compute capability 8.9
 
 **Contact for Support:**
 - **Email:** kpwrenn@bu.edu  
